@@ -30,6 +30,18 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+         languages: ${{ matrix.os }}
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+         category: "/language:${{ matrix.os }}"
+
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
@@ -44,9 +56,6 @@ jobs:
 
       - name: Test
         run: echo "code is tested"
-
-      - name: Checkout Code
-        uses: actions/checkout@v4
 
       - name: Deploy
         run: echo "code is deployed"
