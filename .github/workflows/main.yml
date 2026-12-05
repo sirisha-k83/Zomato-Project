@@ -1,5 +1,4 @@
 name: Deploy Workflow
-
 on:
   push:
     branches:
