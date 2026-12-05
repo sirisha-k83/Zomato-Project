@@ -18,6 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+      language: ['javascript-typescript']
         os:
           - ubuntu-latest
           - windows-latest
@@ -33,14 +34,14 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
-         languages: ${{ matrix.os }}
+         languages: ${{ matrix.language }}
 
       - name: Autobuild
         uses: github/codeql-action/autobuild@v3
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
         with:
-         category: "/language:${{ matrix.os }}"
+         category: "/language:${{ matrix.language }}"
 
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
